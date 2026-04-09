@@ -1,0 +1,34 @@
+[
+    {
+        "dni": 70631403,
+        "nombre": "LEONARDO FAVIO OLORTEGUI PADILLA",
+        "miembro_mesa": false,
+        "ubicacion": "LIMA / LIMA / ATE",
+        "local": "IE 1228 LEONCIO PRADO GUTIERREZ- SECUNDARIA",
+        "direccion": "CALLE LOS BOSQUEZ S/N ASOCIACIÓN VIRGEN DEL CARMEN"
+    },
+    {
+        "dni": 10526358,
+        "nombre": "GUSTAVO ANTONIO ARMEY TEJADA",
+        "miembro_mesa": false,
+        "ubicacion": "LIMA / LIMA / VILLA MARIA DEL TRIUNFO",
+        "local": "IEP LA CATOLICA",
+        "direccion": "JR IQUITOS 253"
+    },
+    {
+        "dni": 70631303,
+        "nombre": "ALFREDO FABRIZZIO NAVARRO TEJEDA",
+        "miembro_mesa": false,
+        "ubicacion": "LIMA / LIMA / ATE",
+        "local": "IEP SACO OLIVEROS DE ATE",
+        "direccion": "PASAJE SORIA 190"
+    },
+    {
+        "dni": 60759836,
+        "nombre": "DIEGO ALEXIS CCAIHUARI TINTAYA",
+        "miembro_mesa": false,
+        "ubicacion": "LIMA / LIMA / SAN JUAN DE MIRAFLORES",
+        "local": "IE 7035 LEONCIO PRADO",
+        "direccion": "JR PUNO MZ P LOTE 10"
+    }
+]

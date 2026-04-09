@@ -1,0 +1,30 @@
+# Dockerfile optimizado
+# Imagen slim: reduce el tamaño final (~150 MB vs ~1 GB de la imagen completa)
+FROM python:3.11-slim
+
+# Variables de entorno para evitar archivos .pyc y buffering en logs
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+# Directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copiar solo requirements primero para aprovechar la caché de capas de Docker.
+# Si requirements.txt no cambia, Docker reutiliza esta capa sin reinstalar.
+COPY requirements.txt .
+
+# --no-cache-dir evita almacenar caché de pip dentro de la imagen
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copiar el código fuente y los datos (capa separada para aprovechar caché)
+COPY app.py datos.json ./
+
+# Crear usuario sin privilegios para mayor seguridad
+RUN adduser --disabled-password --gecos "" appuser
+USER appuser
+
+# Exponer el puerto de Flask
+EXPOSE 5000
+
+# Usar exec form (sin shell) para manejo correcto de señales
+CMD ["python", "app.py"]

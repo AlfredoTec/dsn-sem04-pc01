@@ -1,0 +1,44 @@
+# Dockerfile multi-stage
+# ─────────────────────────────────────────────────────────────────────────────
+# STAGE 1 — builder
+# Instala las dependencias dentro de un entorno virtual aislado.
+# Esta etapa usa la imagen completa y no forma parte de la imagen final.
+# ─────────────────────────────────────────────────────────────────────────────
+FROM python:3.11 AS builder
+
+WORKDIR /build
+
+# Crear entorno virtual
+RUN python -m venv /build/venv
+
+# Instalar dependencias en el venv (no en el sistema global)
+COPY requirements.txt .
+RUN /build/venv/bin/pip install --no-cache-dir -r requirements.txt
+
+# ─────────────────────────────────────────────────────────────────────────────
+# STAGE 2 — runner (imagen final)
+# Solo copiamos el venv listo y el código fuente.
+# La imagen final NO contiene herramientas de compilación ni caché de pip.
+# ─────────────────────────────────────────────────────────────────────────────
+FROM python:3.11-slim AS runner
+
+# Variables de entorno
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PATH="/app/venv/bin:$PATH"
+
+WORKDIR /app
+
+# Copiar el entorno virtual generado en la etapa builder
+COPY --from=builder /build/venv ./venv
+
+# Copiar únicamente el código fuente y los datos necesarios
+COPY app.py datos.json ./
+
+# Usuario sin privilegios
+RUN adduser --disabled-password --gecos "" appuser
+USER appuser
+
+EXPOSE 5000
+
+CMD ["python", "app.py"]
